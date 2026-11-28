@@ -25,17 +25,28 @@ export default function LinkCard({ link, initialCount }: Props) {
     if (count !== undefined) setCount(count + 1);
   };
 
+  // mailto: 링크는 새 탭으로 열면 빈 탭이 남으므로 현재 탭에서 메일 앱을 띄움
+  const isMail = link.url.startsWith("mailto:");
+
   return (
     <a
       href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={isMail ? undefined : "_blank"}
+      rel={isMail ? undefined : "noopener noreferrer"}
       onClick={handleClick}
-      className="flex w-full items-center justify-between rounded-2xl border border-neutral-200 bg-white px-5 py-4 font-medium shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] dark:border-neutral-700 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+      className="relative flex w-full items-center justify-center rounded-3xl border border-white/70 bg-white/45 px-14 py-[18px] text-[15px] font-semibold shadow-[0_1px_2px_rgba(120,70,40,0.04),0_10px_30px_-16px_rgba(120,70,40,0.35)] backdrop-blur-xl transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_1px_2px_rgba(120,70,40,0.05),0_14px_34px_-16px_rgba(120,70,40,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300/70 active:scale-[0.99] motion-safe:hover:-translate-y-px dark:border-white/10 dark:bg-white/[0.06] dark:shadow-[0_10px_30px_-16px_rgba(0,0,0,0.6)] dark:hover:bg-white/[0.1]"
     >
-      <span className="truncate">{link.title}</span>
+      {/* 제목은 카드 정중앙, 클릭 수는 오른쪽 끝에 고정 */}
+      <span className="truncate">
+        {link.emoji && (
+          <span aria-hidden="true" className="mr-2">
+            {link.emoji}
+          </span>
+        )}
+        {link.title}
+      </span>
       {count !== undefined && (
-        <span className="ml-3 shrink-0 text-xs text-neutral-500 dark:text-neutral-400">
+        <span className="absolute right-6 text-xs font-normal text-stone-400 dark:text-stone-500">
           {count.toLocaleString()}회
         </span>
       )}

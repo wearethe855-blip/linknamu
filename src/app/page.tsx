@@ -12,14 +12,14 @@ export default async function Home() {
   const counts = await getClickCounts();
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center px-6 py-16 sm:py-20">
+    <main className="mx-auto flex min-h-screen w-full max-w-[26rem] flex-col items-center px-7 pb-16 pt-20 sm:pt-24">
       <ThemeToggle />
 
       {/* 상단: 원형 프로필 사진 + 이름 + 한 줄 소개 */}
       <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
 
       {/* 하단: 링크 카드 목록 (세로 배치) */}
-      <nav aria-label="링크 목록" className="mt-10 w-full">
+      <nav aria-label="링크 목록" className="mt-12 w-full">
         <ul className="flex flex-col gap-4">
           {profile.links.map((link) => (
             <li key={link.id}>
