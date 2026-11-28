@@ -1,13 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import type { LinkItem } from "@/data/profile";
 
-type Props = { link: LinkItem; initialCount?: number };
+// count: 표시할 클릭 수, onClicked: 클릭 직후 화면의 숫자를 1 올리도록 부모에 알림
+type Props = { link: LinkItem; count: number; onClicked: () => void };
 
-export default function LinkCard({ link, initialCount }: Props) {
-  const [count, setCount] = useState(initialCount);
-
+export default function LinkCard({ link, count, onClicked }: Props) {
   const handleClick = () => {
     // 페이지를 떠나도 전송되도록 sendBeacon 우선 사용
     const body = JSON.stringify({ id: link.id });
@@ -22,7 +20,7 @@ export default function LinkCard({ link, initialCount }: Props) {
         keepalive: true,
       }).catch(() => {});
     }
-    if (count !== undefined) setCount(count + 1);
+    onClicked();
   };
 
   // mailto: 링크는 새 탭으로 열면 빈 탭이 남으므로 현재 탭에서 메일 앱을 띄움
@@ -45,11 +43,9 @@ export default function LinkCard({ link, initialCount }: Props) {
         )}
         {link.title}
       </span>
-      {count !== undefined && (
-        <span className="absolute right-6 text-xs font-normal text-stone-400 dark:text-stone-500">
-          {count.toLocaleString()}회
-        </span>
-      )}
+      <span className="absolute right-6 text-xs font-normal tabular-nums text-stone-400 dark:text-stone-500">
+        {count.toLocaleString()}회
+      </span>
     </a>
   );
 }
